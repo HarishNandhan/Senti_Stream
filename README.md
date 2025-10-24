@@ -22,6 +22,17 @@ Example real-world scenarios:
 - Consumer / analyzer (`sentimenttask.py`) — consumes messages, uses TextBlob to compute polarity/subjectivity, and stores enriched documents in Elasticsearch.
 - Elasticsearch — stores and enables search/aggregation on sentiment documents.
 
+## Workflow diagram
+
+This repository includes a visual workflow diagram (`workflow-pipeline.jpg`) that shows the end-to-end data flow for the sentiment pipeline. At a glance the diagram illustrates:
+
+- Producer (Streamlit `producer.py`) — users submit text which is published to a Kafka input topic.
+- Kafka — transports and buffers messages between components (input and optional output topics).
+- Consumer / Analyzer (`sentimenttask.py`) — consumes messages from the Kafka input topic, computes sentiment (polarity/subjectivity) with TextBlob, enriches the message with metadata (timestamp, score), and optionally publishes results to an output topic or directly indexes them.
+- Elasticsearch — receives the enriched documents and indexes them for search, aggregation, and visualization by downstream tools or dashboards.
+
+See the `workflow-pipeline.jpg` file in the project root for the diagram.
+
 All secrets (Kafka bootstrap servers, credentials, Elasticsearch URL and API key) are kept in a `.env` file (and `.env` is listed in `.gitignore`).
 
 ## Files of interest
