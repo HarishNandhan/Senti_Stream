@@ -1,0 +1,5 @@
+confluent-kafka
+elasticsearch>=8.0.0
+textblob
+python-dotenv
+streamlit
