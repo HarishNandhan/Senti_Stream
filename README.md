@@ -33,6 +33,8 @@ This repository includes a visual workflow diagram (`workflow-pipeline.jpg`) tha
 
 See the `workflow-pipeline.jpg` file in the project root for the diagram.
 
+[![Workflow Pipeline](https://raw.githubusercontent.com/HarishNandhan/Senti_Stream/main/workflow-pipeline.jpg)](https://github.com/HarishNandhan/Senti_Stream/blob/main/workflow-pipeline.jpg)
+
 All secrets (Kafka bootstrap servers, credentials, Elasticsearch URL and API key) are kept in a `.env` file (and `.env` is listed in `.gitignore`).
 
 ## Files of interest
